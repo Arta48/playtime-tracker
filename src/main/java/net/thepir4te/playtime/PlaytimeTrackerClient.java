@@ -1,5 +1,6 @@
 package net.thepir4te.playtime;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
@@ -13,7 +14,6 @@ import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
-import org.lwjgl.glfw.GLFW;
 
 @Environment(EnvType.CLIENT)
 public class PlaytimeTrackerClient implements ClientModInitializer {
@@ -32,13 +32,15 @@ public class PlaytimeTrackerClient implements ClientModInitializer {
 
         PlaytimeManager.milestoneCallback = (hours) -> {
             Minecraft client = Minecraft.getInstance();
-            if (client.player != null && client.gui != null) {
-                Component message = Component.translatable("playtime-tracker.milestone.message", hours);
-                client.gui.setTitle(Component.translatable("playtime-tracker.milestone.title", hours));
-                client.gui.setSubtitle(message);
-                client.gui.setTimes(10, 70, 20);
-                client.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, 1.0F, 1.0F));
-            }
+            client.execute(() -> {
+                if (client.player != null && client.gui != null) {
+                    Component message = Component.translatable("playtime-tracker.milestone.message", hours);
+                    client.gui.hud.setTitle(Component.translatable("playtime-tracker.milestone.title", hours));
+                    client.gui.hud.setSubtitle(message);
+                    client.gui.hud.setTimes(10, 70, 20);
+                    client.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, 1.0F, 1.0F));
+                }
+            });
         };
 
         PlaytimeHUD.register();
@@ -47,7 +49,8 @@ public class PlaytimeTrackerClient implements ClientModInitializer {
 
         configKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
             "key.playtime.settings",
-            GLFW.GLFW_KEY_K,
+            InputConstants.Type.KEYBOARD,
+            InputConstants.KEY_K,
             CATEGORY
         ));
 

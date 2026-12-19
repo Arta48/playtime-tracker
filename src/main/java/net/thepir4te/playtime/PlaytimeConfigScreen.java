@@ -83,8 +83,8 @@ public class PlaytimeConfigScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
-        super.extractRenderState(graphics, mouseX, mouseY, delta);
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        super.extractRenderState(graphics);
         this.renderHUDPreview(graphics);
         graphics.text(this.font, Component.translatable("gui.playtime.editor.title"), 20, 15, 0xFFFFFFFF, true);
         graphics.text(this.font, Component.translatable("gui.playtime.size"), 20, 121, 0xFFAAAAAA, true);

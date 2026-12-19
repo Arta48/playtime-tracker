@@ -12,7 +12,7 @@ public class PlaytimeHUD {
     public static void register() {
         HudElementRegistry.addLast(
             Identifier.fromNamespaceAndPath("playtime-tracker", "hud"),
-            (graphics, deltaTracker) -> {
+            (graphics) -> {
                 Minecraft client = Minecraft.getInstance();
 
                 if (client.getDebugOverlay().showDebugScreen()) {
